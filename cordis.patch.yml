@@ -1,0 +1,21 @@
+# dsh-yonyou: Yonyou account sign-in, model relay and knowledge tools.
+# One shared session powers the local gateway (127.0.0.1, default port 8735 and
+# rolling to the next free port when it is taken), the `yonyou` LLM route, and
+# the knowledge tools. Only the bases listed under knowledge.bases are ever
+# downloaded.
+- insert:
+    - id: dsh-yonyou
+      name: dsh-yonyou
+      config:
+        port: 8735      # preferred loopback port; the listener rolls forward when taken
+        platformBaseUrl: https://aiimpl.yonyoucloud.com
+        autoLogin: false
+        # Per-model ceiling for the context windows the plugin declares, in
+        # tokens: { <model id>: 1048576 | 524288 | 262144 | 131072 | 65536 | 32768 }.
+        # Models without an entry declare 256K by default; the panel offers tiers
+        # up to the model's real window (1M, or 256K on the private route).
+        contextWindows: {}
+        knowledge:
+          bases: []
+          maxPacks: 5
+          autoSync: false

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "knowledge-pack/v2",
+  "id": "my-kb",
+  "name": "我的交付知识库",
+  "revision": 1,
+  "description": "一句话说明这个库覆盖什么",
+  "sources": [
+    {
+      "id": "doc-001",
+      "originalName": "接口规范.pdf",
+      "normalizedPath": "sources/normalized/doc-001.md",
+      "sizeBytes": 12345
+    }
+  ]
+}

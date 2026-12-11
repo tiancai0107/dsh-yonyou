@@ -1,0 +1,64 @@
+{
+  "name": "dsh-yonyou",
+  "version": "2.0.0",
+  "description": "Yonyou 智能交付 for DSH: account sign-in, model relay, per-workspace knowledge bases, market skills and dual-layer memory.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.js",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs && node scripts/test-all.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client-redesign.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "adapter.js",
+    "auth.js",
+    "billing.js",
+    "client-redesign.js",
+    "cordis.patch.yml",
+    "gateway.js",
+    "icon.svg",
+    "index.js",
+    "knowledge.js",
+    "log.js",
+    "locale",
+    "memory.js",
+    "openapi.js",
+    "prompt.js",
+    "shared.js",
+    "skillmarket.js",
+    "skills",
+    "tool-output.js"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "yonyou",
+    "model-provider",
+    "knowledge-base",
+    "skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zzy531187783/dsh-yonyou.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}
